@@ -63,11 +63,47 @@ Then:
 4. The **Release** workflow checks that the tag and versions agree, runs every test, builds,
    and attaches `throwzone-web-X.Y.Z.zip`, `throwzone-geometry-X.Y.Z.tgz` and `SHA256SUMS.txt`
    to a GitHub release. The release notes come from the changelog, plus the build number and
-   commit. If an `NPM_TOKEN` secret is set, it also publishes `@throwzone/geometry` to npm with
-   provenance.
+   commit. It then publishes `@throwzone/geometry` to npm with provenance, unless that version
+   is already on npm or npm publishing is not set up (see below).
 
 To publish, or republish, a tag that already exists, run the **Release** workflow from the
-Actions tab and enter the tag name. It uploads the assets again and refreshes the notes.
+Actions tab, enter the tag name and choose what to publish:
+
+- **everything** uploads the GitHub release assets again, refreshes the notes and publishes to
+  npm if needed;
+- **npm-only** publishes the library to npm and leaves the GitHub release untouched;
+- **github-only** refreshes the GitHub release and skips npm.
+
+### Publishing to npm
+
+The library is published as `@throwzone/geometry`, under the `throwzone` organisation on npm.
+The first publish uses an access token. After that, npm **trusted publishing** lets GitHub
+Actions publish with short-lived OIDC credentials, so no secret is stored.
+
+One-time setup:
+
+1. On [npmjs.com](https://www.npmjs.com/), create a free organisation named `throwzone`, for
+   public packages only.
+2. Create a **granular access token** with read and write access to the `@throwzone` scope.
+   If your account requires two-factor authentication to publish, allow the token to bypass
+   it, because CI cannot answer a 2FA prompt. Keep the expiry short; you only need it once.
+3. In this repository, go to **Settings → Secrets and variables → Actions**. Add a
+   **repository secret** named `NPM_TOKEN` holding the token.
+4. Run the **Release** workflow with the latest tag and **npm-only**. The run summary says
+   what it published.
+
+Then switch to trusted publishing:
+
+5. On npmjs.com, open `@throwzone/geometry` → **Settings** → **Trusted publisher**. Choose
+   **GitHub Actions** and enter owner `lobojoel2003`, repository `Throwzone` and workflow file
+   `release.yml`. Leave the environment empty.
+6. In the repository's Actions settings, add a **repository variable** named
+   `NPM_TRUSTED_PUBLISHING` with the value `true`.
+7. Delete the `NPM_TOKEN` secret and revoke the token on npmjs.com. If the secret is present,
+   the workflow uses it instead of trusted publishing.
+
+From then on, every pushed `vX.Y.Z` tag publishes the matching library version to npm
+automatically.
 
 Pre-release tags such as `v1.1.0-beta.1` become GitHub pre-releases and use the npm `next`
 dist-tag.

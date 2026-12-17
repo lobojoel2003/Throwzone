@@ -260,7 +260,7 @@ flowchart LR
   CI -- main only --> P[Deploy to GitHub Pages]
   Tag[Push tag vX.Y.Z] --> R[Release workflow<br/>verify · test · build · e2e]
   R --> GH[GitHub release<br/>web zip · library tgz · SHA256SUMS]
-  R -. NPM_TOKEN set .-> NPM[npm publish @throwzone/geometry]
+  R -. once npm is set up .-> NPM[npm publish @throwzone/geometry<br/>with provenance]
 ```
 
 To cut a release:
@@ -280,7 +280,9 @@ git push origin main --follow-tags
 ```
 
 The release workflow refuses to publish if the tag, the package versions, the library's
-`VERSION` constant and the changelog disagree.
+`VERSION` constant and the changelog disagree. Once npm publishing is set up (see
+[CONTRIBUTING.md](CONTRIBUTING.md#publishing-to-npm)), the same run publishes
+`@throwzone/geometry` to npm with provenance.
 
 ## Data and attribution
 

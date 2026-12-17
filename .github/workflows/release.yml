@@ -8,6 +8,11 @@ on:
       tag:
         description: Existing tag to release, for example v1.0.0
         required: true
+      publish:
+        description: What to publish
+        type: choice
+        options: [everything, npm-only, github-only]
+        default: everything
 
 permissions:
   contents: write
@@ -18,6 +23,7 @@ concurrency:
 
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
+  PUBLISH: ${{ inputs.publish || 'everything' }}
   BUILD_NUMBER: ${{ github.run_number }}
   RELEASE_CHANNEL: release
   FORCE_COLOR: '1'
@@ -71,6 +77,7 @@ jobs:
           node scripts/release-notes.mjs "$VERSION" "$BUILD_NUMBER" "$(git rev-parse HEAD)" > release/NOTES.md
 
       - name: Publish GitHub release
+        if: env.PUBLISH != 'npm-only'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,14 +92,30 @@ jobs:
               --title "Throwzone v${VERSION}" --notes-file release/NOTES.md --verify-tag $PRERELEASE
           fi
 
+      # First publish: an NPM_TOKEN secret. After that, npm trusted publishing (OIDC) with
+      # the NPM_TRUSTED_PUBLISHING variable set to true, and no secret. See CONTRIBUTING.md.
       - name: Publish @throwzone/geometry to npm
+        if: env.PUBLISH != 'github-only'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TRUSTED_PUBLISHING: ${{ vars.NPM_TRUSTED_PUBLISHING }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN is not set; skipping npm publish." >> "$GITHUB_STEP_SUMMARY"
+          VERSION="${TAG#v}"
+          if npm view "@throwzone/geometry@${VERSION}" version > /dev/null 2>&1; then
+            echo "@throwzone/geometry@${VERSION} is already on npm; nothing to publish." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            AUTH="an access token"
+          elif [ "$TRUSTED_PUBLISHING" = "true" ]; then
+            AUTH="trusted publishing"
+          else
+            echo "No NPM_TOKEN secret and NPM_TRUSTED_PUBLISHING is not true; skipped npm publish. See CONTRIBUTING.md." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships npm 10.
+          npm install --global npm@11
           DIST_TAG=latest
-          if [[ "$TAG" == *-* ]]; then DIST_TAG=next; fi
+          if [[ "$VERSION" == *-* ]]; then DIST_TAG=next; fi
           npm publish -w @throwzone/geometry --provenance --access public --tag "$DIST_TAG"
+          echo "Published @throwzone/geometry@${VERSION} to npm under '${DIST_TAG}' using ${AUTH}." >> "$GITHUB_STEP_SUMMARY"

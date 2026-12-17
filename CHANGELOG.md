@@ -7,6 +7,13 @@ number and commit, shown as `1.0.0+build.42` in the app, the safety report and `
 
 ## [Unreleased]
 
+### Changed
+
+- The release workflow publishes `@throwzone/geometry` to npm with an access token or with npm
+  trusted publishing. It skips versions that are already on npm, and a manual run can publish
+  to npm only or to GitHub only.
+- Manual CI runs on `main` now deploy to GitHub Pages too.
+
 ## [1.0.0] - 2026-12-17
 
 The first release: draw a disc golf course on a map and check every hole for conflicts before
