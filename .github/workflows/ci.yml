@@ -97,7 +97,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: apps/web
       - name: Run Playwright
-        run: npm run test:e2e -- --trace off
+        run: npm run test:e2e
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7

@@ -50,7 +50,7 @@ jobs:
       - name: End-to-end tests
         run: |
           (cd apps/web && npx playwright install --with-deps chromium)
-          npm run test:e2e -- --trace off
+          npm run test:e2e
 
       - name: Package release assets
         id: package
