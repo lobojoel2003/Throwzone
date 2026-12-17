@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Throwzone · Safety checks for disc golf course layouts</title>
+    <meta
+      name="description"
+      content="Draw a disc golf course on a map and see each hole's landing zone and errant-throw spread against nearby paths, playgrounds, roads, parking, homes and other fairways."
+    />
+    <meta name="theme-color" content="#0b1220" />
+    <meta property="og:title" content="Throwzone" />
+    <meta
+      property="og:description"
+      content="Safety checks for disc golf course layouts, before any tee pad is poured."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="app">
+      <header id="topbar" class="topbar"></header>
+      <aside class="sidebar" aria-label="Course">
+        <div id="sidebar-tabs"></div>
+        <div id="sidebar-body" class="sidebar-body"></div>
+        <footer id="sidebar-footer" class="sidebar-footer"></footer>
+      </aside>
+      <main class="map-wrap">
+        <div id="map" aria-label="Course map"></div>
+        <div id="map-controls" class="map-controls"></div>
+        <div id="mode-banner" class="mode-banner-wrap"></div>
+        <div id="legend" class="legend" aria-label="Legend"></div>
+      </main>
+    </div>
+    <div id="document-view" class="document-view" hidden></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <noscript>Throwzone needs JavaScript to draw maps.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

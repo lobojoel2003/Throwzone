@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+LICENSE
+playwright-report
+test-results
+release
+apps/web/src/data/*.json
+docs/images

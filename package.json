@@ -1,0 +1,49 @@
+{
+  "name": "throwzone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Safety checks for disc golf course layouts: fairway envelopes, errant-throw cones and conflict detection against nearby paths, playgrounds, roads and other holes.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lobojoel2003/Throwzone.git"
+  },
+  "homepage": "https://lobojoel2003.github.io/Throwzone/",
+  "bugs": {
+    "url": "https://github.com/lobojoel2003/Throwzone/issues"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @throwzone/geometry && npm run build -w @throwzone/web",
+    "dev": "npm run build -w @throwzone/geometry && npm run dev -w @throwzone/web",
+    "preview": "npm run preview -w @throwzone/web",
+    "test": "npm run test -w @throwzone/geometry && npm run test -w @throwzone/web",
+    "test:coverage": "npm run test:coverage -w @throwzone/geometry && npm run test:coverage -w @throwzone/web",
+    "test:e2e": "npm run test:e2e -w @throwzone/web",
+    "typecheck": "npm run typecheck -w @throwzone/geometry && npm run typecheck -w @throwzone/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "version:set": "node scripts/set-version.mjs",
+    "version:check": "node scripts/check-version.mjs",
+    "release:notes": "node scripts/release-notes.mjs",
+    "docs:images": "node scripts/docs-images.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

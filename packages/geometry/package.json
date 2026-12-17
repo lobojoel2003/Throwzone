@@ -1,0 +1,62 @@
+{
+  "name": "@throwzone/geometry",
+  "version": "1.0.0",
+  "description": "Fairway envelopes, errant-throw cones and conflict checks for disc golf course layouts.",
+  "keywords": [
+    "disc golf",
+    "course design",
+    "safety",
+    "geometry",
+    "geojson",
+    "fairway",
+    "gis"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lobojoel2003/Throwzone.git",
+    "directory": "packages/geometry"
+  },
+  "homepage": "https://github.com/lobojoel2003/Throwzone/tree/main/packages/geometry#readme",
+  "bugs": {
+    "url": "https://github.com/lobojoel2003/Throwzone/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "polygon-clipping": "^0.15.7"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
