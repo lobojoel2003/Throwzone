@@ -28,6 +28,7 @@ export function coerceProject(value: unknown): Project | null {
   return {
     ...base,
     ...candidate,
+    name: base.name,
     hazards: Array.isArray(candidate.hazards) ? candidate.hazards : [],
     osm: candidate.osm && Array.isArray(candidate.osm.features) ? candidate.osm : base.osm,
     ignoredFeatureIds: Array.isArray(candidate.ignoredFeatureIds)

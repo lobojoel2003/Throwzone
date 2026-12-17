@@ -244,7 +244,6 @@ function checkFeature(
   feature: SiteFeature,
   shape: LocalShape,
   projection: LocalProjection,
-  clearanceMeters: number,
 ): Conflict | null {
   const { hole, envelope } = analysis;
   if (!bboxesIntersect(shape.bbox, envelope.bbox, 1)) return null;
@@ -270,7 +269,7 @@ function checkFeature(
     title: featureTitle(feature, shape, zone, hole.number),
     mitigation:
       zone === 'clearance'
-        ? `Keep at least ${Math.round(clearanceMeters)} m of clear ground beyond the cone. ${CATEGORY_INFO[feature.category].mitigation}`
+        ? `Near miss: keep the safety buffer beyond the cone clear, or confirm on site that dense cover stops errant discs. ${CATEGORY_INFO[feature.category].mitigation}`
         : CATEGORY_INFO[feature.category].mitigation,
     geometry: litGeometry(shape, lightZone, projection),
   };
@@ -515,7 +514,7 @@ export function analyzeCourse(input: CourseInput, options: AnalyzeOptions = {}):
   const conflicts: Conflict[] = [];
   for (const state of states) {
     for (const { feature, shape } of shapes) {
-      const conflict = checkFeature(state, feature, shape, projection, profile.clearanceMeters);
+      const conflict = checkFeature(state, feature, shape, projection);
       if (conflict) conflicts.push(conflict);
     }
   }

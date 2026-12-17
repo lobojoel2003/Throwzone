@@ -23,7 +23,7 @@ export interface ReportContext {
 }
 
 /** How many conflicts fit on the first page before the rest move to the appendix. */
-export const FIRST_PAGE_CONFLICTS = 6;
+export const FIRST_PAGE_CONFLICTS = 4;
 
 const severityLabel = { critical: 'Critical', warning: 'Warning', notice: 'Notice' } as const;
 
@@ -73,8 +73,8 @@ export function buildReportHtml(context: ReportContext): string {
   const date = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const { counts } = analysis;
   const plan = renderPlanSvg(analysis, context.features, {
-    width: 420,
-    height: 390,
+    width: 400,
+    height: 330,
     units,
     idPrefix: 'report-plan',
   });

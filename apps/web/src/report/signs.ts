@@ -1,6 +1,5 @@
 import {
   formatDistance,
-  formatElevation,
   metersToFeet,
   type Conflict,
   type CourseAnalysis,
@@ -113,15 +112,17 @@ export function buildTeeSignSvg(hole: HoleAnalysis, context: SignContext): strin
     clearance: true,
     background: '#eef2e6',
     idPrefix: `sign-${hole.hole.number}`,
+    symbolScale: 2.6,
   });
   const feet = Math.round(metersToFeet(hole.lengthMeters));
   const meters = Math.round(hole.lengthMeters);
   const primary = units === 'imperial' ? `${feet}` : `${meters}`;
   const primaryUnit = units === 'imperial' ? 'FT' : 'M';
   const secondary = units === 'imperial' ? `${meters} m` : `${feet} ft`;
+  const delta = hole.elevationDelta;
   const elevation =
-    hole.elevationDelta !== null && Math.abs(hole.elevationDelta) >= 1
-      ? `${formatElevation(hole.elevationDelta, units)} · plays like ${formatDistance(hole.playsLikeMeters, units)}`
+    delta !== null && Math.abs(delta) >= 1
+      ? `${formatDistance(Math.abs(delta), units)} ${delta < 0 ? 'downhill' : 'uphill'} · plays like ${formatDistance(hole.playsLikeMeters, units)}`
       : null;
   const warnings = playerWarnings(hole, analysis.conflicts, units);
   const name = hole.hole.name ? escapeHtml(hole.hole.name) : '';

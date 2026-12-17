@@ -27,7 +27,30 @@
       </aside>
       <main class="map-wrap">
         <div id="map" aria-label="Course map"></div>
-        <div id="map-controls" class="map-controls"></div>
+        <div class="map-controls">
+          <form id="place-search" class="place-search floating" role="search" autocomplete="off">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              name="q"
+              placeholder="Find a park or address"
+              aria-label="Find a place"
+            />
+            <ul id="place-results" class="place-results" hidden></ul>
+          </form>
+          <div id="map-controls" class="map-controls-dynamic"></div>
+        </div>
         <div id="mode-banner" class="mode-banner-wrap"></div>
         <div id="legend" class="legend" aria-label="Legend"></div>
       </main>

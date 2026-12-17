@@ -73,7 +73,7 @@ export function createStyle(basemap: Basemap): StyleSpecification {
         source: 'dem',
         layout: visible('plan'),
         paint: {
-          'hillshade-exaggeration': 0.45,
+          'hillshade-exaggeration': 0.7,
           'hillshade-shadow-color': '#56634a',
           'hillshade-highlight-color': '#ffffff',
           'hillshade-accent-color': '#7d8c66',

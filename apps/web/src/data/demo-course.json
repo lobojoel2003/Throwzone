@@ -1,1 +1,669 @@
-{"schema":"throwzone/project@1","name":"Demo","holes":[],"hazards":[],"osm":{"features":[],"fetchedAt":null,"bbox":null},"ignoredFeatureIds":[],"profileId":"park","customProfile":null,"view":null}
+{
+  "schema": "throwzone/project@1",
+  "name": "Riverbend Park (demo)",
+  "holes": [
+    {
+      "id": "demo-hole-1",
+      "number": 1,
+      "name": "Picnic Grove",
+      "par": 3,
+      "tee": [-92.1009198, 46.8091007],
+      "basket": [-92.0997372, 46.808696],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-2",
+      "number": 2,
+      "name": "Soccer Sidelines",
+      "par": 3,
+      "tee": [-92.1018396, 46.8094424],
+      "basket": [-92.1014717, 46.8102518],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-3",
+      "number": 3,
+      "name": "Creekside",
+      "par": 3,
+      "tee": [-92.1011563, 46.8104497],
+      "basket": [-92.0998686, 46.8108633],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-4",
+      "number": 4,
+      "name": "The Bowl",
+      "par": 3,
+      "tee": [-92.0991853, 46.8110612],
+      "basket": [-92.0981604, 46.8103957],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-5",
+      "number": 5,
+      "name": "Ridge Run",
+      "par": 4,
+      "tee": [-92.0976874, 46.8099281],
+      "basket": [-92.0978976, 46.8110792],
+      "waypoints": [[-92.0973195, 46.8105936]]
+    },
+    {
+      "id": "demo-hole-6",
+      "number": 6,
+      "name": "Backyards",
+      "par": 3,
+      "tee": [-92.0985546, 46.8114389],
+      "basket": [-92.0998686, 46.8116008],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-7",
+      "number": 7,
+      "name": "Crosswind",
+      "par": 3,
+      "tee": [-92.1002628, 46.8105396],
+      "basket": [-92.1014454, 46.8110792],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-8",
+      "number": 8,
+      "name": "Twin Oaks",
+      "par": 3,
+      "tee": [-92.1023389, 46.8107914],
+      "basket": [-92.1027331, 46.8099101],
+      "waypoints": []
+    },
+    {
+      "id": "demo-hole-9",
+      "number": 9,
+      "name": "Home Stretch",
+      "par": 3,
+      "tee": [-92.1007621, 46.8098201],
+      "basket": [-92.0992642, 46.8097302],
+      "waypoints": []
+    }
+  ],
+  "hazards": [],
+  "osm": {
+    "features": [
+      {
+        "id": "demo/boundary/1",
+        "category": "boundary",
+        "name": "Riverbend Park",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.1034821, 46.8081564],
+            [-92.096715, 46.8080934],
+            [-92.0964785, 46.8102698],
+            [-92.0969515, 46.8119245],
+            [-92.1014454, 46.8118526],
+            [-92.1033901, 46.8115828],
+            [-92.1034821, 46.8081564]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/road/2",
+        "category": "road",
+        "name": "Oak Hollow Drive",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.1055188, 46.8078596],
+            [-92.1, 46.8078326],
+            [-92.0944812, 46.8077877]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/road/3",
+        "category": "road",
+        "name": "Ridgeview Road",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.0961106, 46.807302],
+            [-92.0961632, 46.81],
+            [-92.0963734, 46.8128778]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/road/4",
+        "category": "road",
+        "name": "Maple Court",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.103942, 46.812626],
+            [-92.1, 46.812698],
+            [-92.0965836, 46.812662]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/road/5",
+        "category": "road",
+        "name": "Park entrance",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.0961369, 46.8088489],
+            [-92.0971749, 46.8088489],
+            [-92.0973063, 46.8089388]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/path/6",
+        "category": "path",
+        "name": "Oak Hollow sidewalk",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.1055188, 46.8079675],
+            [-92.1, 46.8079406],
+            [-92.0944812, 46.8078956]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/parking/7",
+        "category": "parking",
+        "name": "Riverbend Park lot",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0984232, 46.8084262],
+              [-92.0972143, 46.8084262],
+              [-92.0972143, 46.8091367],
+              [-92.0984232, 46.8091367],
+              [-92.0984232, 46.8084262]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/playground/8",
+        "category": "playground",
+        "name": "Riverbend playground",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0993167, 46.8084891],
+              [-92.098686, 46.8084891],
+              [-92.098686, 46.8088848],
+              [-92.0993167, 46.8088848],
+              [-92.0993167, 46.8084891]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/9",
+        "category": "building",
+        "name": "Restrooms",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0983181, 46.8092446],
+              [-92.098029, 46.8092446],
+              [-92.098029, 46.8093885],
+              [-92.0983181, 46.8093885],
+              [-92.0983181, 46.8092446]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/amenity/10",
+        "category": "amenity",
+        "name": "Picnic table",
+        "geometry": { "type": "Point", "coordinates": [-92.0996058, 46.8090287] },
+        "source": "osm"
+      },
+      {
+        "id": "demo/amenity/11",
+        "category": "amenity",
+        "name": "Picnic table",
+        "geometry": { "type": "Point", "coordinates": [-92.0997635, 46.8088848] },
+        "source": "osm"
+      },
+      {
+        "id": "demo/amenity/12",
+        "category": "amenity",
+        "name": "Picnic table",
+        "geometry": { "type": "Point", "coordinates": [-92.099527, 46.8087769] },
+        "source": "osm"
+      },
+      {
+        "id": "demo/amenity/13",
+        "category": "amenity",
+        "name": "Bench",
+        "geometry": { "type": "Point", "coordinates": [-92.1004599, 46.8097122] },
+        "source": "osm"
+      },
+      {
+        "id": "demo/amenity/14",
+        "category": "amenity",
+        "name": "Bench",
+        "geometry": { "type": "Point", "coordinates": [-92.1025754, 46.8106295] },
+        "source": "osm"
+      },
+      {
+        "id": "demo/sport/15",
+        "category": "sport",
+        "name": "Soccer field",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1032324, 46.8083273],
+              [-92.101971, 46.8083273],
+              [-92.101971, 46.8089028],
+              [-92.1032324, 46.8089028],
+              [-92.1032324, 46.8083273]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/path/16",
+        "category": "path",
+        "name": "Riverbend Loop Trail",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.0973063, 46.8089388],
+            [-92.098029, 46.8091367],
+            [-92.0987386, 46.8093705],
+            [-92.0998686, 46.8095683],
+            [-92.1012089, 46.8097482],
+            [-92.1022075, 46.81],
+            [-92.1028119, 46.8105576],
+            [-92.1027068, 46.8110972],
+            [-92.101971, 46.8114209],
+            [-92.1007884, 46.8115109]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/path/17",
+        "category": "path",
+        "name": "Creek Path",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-92.1009198, 46.8079675],
+            [-92.1007621, 46.808741],
+            [-92.1003942, 46.8092626],
+            [-92.0998686, 46.8095683]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/18",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1030222, 46.8121224],
+              [-92.1028119, 46.8121224],
+              [-92.1028119, 46.8122663],
+              [-92.1030222, 46.8122663],
+              [-92.1030222, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/19",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.102444, 46.8121224],
+              [-92.1022338, 46.8121224],
+              [-92.1022338, 46.8122663],
+              [-92.102444, 46.8122663],
+              [-92.102444, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/20",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1018659, 46.8121224],
+              [-92.1016556, 46.8121224],
+              [-92.1016556, 46.8122663],
+              [-92.1018659, 46.8122663],
+              [-92.1018659, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/21",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1012877, 46.8121224],
+              [-92.1010775, 46.8121224],
+              [-92.1010775, 46.8122663],
+              [-92.1012877, 46.8122663],
+              [-92.1012877, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/22",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1007096, 46.8121224],
+              [-92.1004993, 46.8121224],
+              [-92.1004993, 46.8122663],
+              [-92.1007096, 46.8122663],
+              [-92.1007096, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/23",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.1001314, 46.8121224],
+              [-92.0999212, 46.8121224],
+              [-92.0999212, 46.8122663],
+              [-92.1001314, 46.8122663],
+              [-92.1001314, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/24",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0995532, 46.8121224],
+              [-92.099343, 46.8121224],
+              [-92.099343, 46.8122663],
+              [-92.0995532, 46.8122663],
+              [-92.0995532, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/25",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0989751, 46.8121224],
+              [-92.0987649, 46.8121224],
+              [-92.0987649, 46.8122663],
+              [-92.0989751, 46.8122663],
+              [-92.0989751, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/26",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0983969, 46.8121224],
+              [-92.0981867, 46.8121224],
+              [-92.0981867, 46.8122663],
+              [-92.0983969, 46.8122663],
+              [-92.0983969, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/27",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0978188, 46.8121224],
+              [-92.0976085, 46.8121224],
+              [-92.0976085, 46.8122663],
+              [-92.0978188, 46.8122663],
+              [-92.0978188, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/28",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0972406, 46.8121224],
+              [-92.0970304, 46.8121224],
+              [-92.0970304, 46.8122663],
+              [-92.0972406, 46.8122663],
+              [-92.0972406, 46.8121224]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/29",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8082014],
+              [-92.0956901, 46.8082014],
+              [-92.0956901, 46.8083273],
+              [-92.0959004, 46.8083273],
+              [-92.0959004, 46.8082014]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/30",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.808651],
+              [-92.0956901, 46.808651],
+              [-92.0956901, 46.8087769],
+              [-92.0959004, 46.8087769],
+              [-92.0959004, 46.808651]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/31",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8091007],
+              [-92.0956901, 46.8091007],
+              [-92.0956901, 46.8092266],
+              [-92.0959004, 46.8092266],
+              [-92.0959004, 46.8091007]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/32",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8095503],
+              [-92.0956901, 46.8095503],
+              [-92.0956901, 46.8096762],
+              [-92.0959004, 46.8096762],
+              [-92.0959004, 46.8095503]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/33",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.81],
+              [-92.0956901, 46.81],
+              [-92.0956901, 46.8101259],
+              [-92.0959004, 46.8101259],
+              [-92.0959004, 46.81]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/34",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8104497],
+              [-92.0956901, 46.8104497],
+              [-92.0956901, 46.8105756],
+              [-92.0959004, 46.8105756],
+              [-92.0959004, 46.8104497]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/35",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8108993],
+              [-92.0956901, 46.8108993],
+              [-92.0956901, 46.8110252],
+              [-92.0959004, 46.8110252],
+              [-92.0959004, 46.8108993]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/36",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.811349],
+              [-92.0956901, 46.811349],
+              [-92.0956901, 46.8114749],
+              [-92.0959004, 46.8114749],
+              [-92.0959004, 46.811349]
+            ]
+          ]
+        },
+        "source": "osm"
+      },
+      {
+        "id": "demo/building/37",
+        "category": "building",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [-92.0959004, 46.8117986],
+              [-92.0956901, 46.8117986],
+              [-92.0956901, 46.8119245],
+              [-92.0959004, 46.8119245],
+              [-92.0959004, 46.8117986]
+            ]
+          ]
+        },
+        "source": "osm"
+      }
+    ],
+    "fetchedAt": "2026-12-01T15:00:00.000Z",
+    "bbox": [-92.1056502, 46.8072121, -92.0943498, 46.8129678]
+  },
+  "ignoredFeatureIds": [],
+  "profileId": "park",
+  "customProfile": null,
+  "view": null
+}

@@ -86,7 +86,7 @@ describe('feature conflicts', () => {
     expect(conflict).toMatchObject({ zone: 'clearance', severity: 'notice' });
     expect(conflict!.distanceMeters).toBeCloseTo(30, 1);
     expect(conflict!.title).toBe('Path is within the safety buffer of hole 1');
-    expect(conflict!.mitigation).toMatch(/15 m of clear ground/);
+    expect(conflict!.mitigation).toMatch(/^Near miss: keep the safety buffer/);
   });
 
   it('ignores features well clear of the hole', () => {

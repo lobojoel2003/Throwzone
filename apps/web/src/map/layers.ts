@@ -107,7 +107,15 @@ export const OVERLAY_LAYERS: LayerSpecification[] = [
     paint: {
       'line-color': categoryColor,
       'line-opacity': 0.85,
-      'line-width': ['case', ['==', ['get', 'category'], 'road'], byZoom(2.2, 16), byZoom(1.2, 5)],
+      'line-width': [
+        'interpolate',
+        ['exponential', 1.6],
+        ['zoom'],
+        14,
+        ['case', ['==', ['get', 'category'], 'road'], 2.2, 1.2],
+        19,
+        ['case', ['==', ['get', 'category'], 'road'], 16, 5],
+      ],
     },
   },
   {

@@ -18,6 +18,7 @@ import {
   ImportError,
   isProjectFile,
 } from '../data/geojson-io';
+import { searchPlaces, type Place } from '../data/geocode';
 import { fetchSiteFeatures, OverpassError, type BBox } from '../data/overpass';
 import { MapController } from '../map/controller';
 import { TERRAIN_TILES } from '../map/style';
@@ -99,6 +100,7 @@ export class App {
   private storageWarned = false;
   private tab: Tab = 'holes';
   private lastProfileView = '';
+  private lastSelected: string | null = null;
 
   constructor(private readonly store: Store) {
     this.map = new MapController(document.getElementById('map')!, store, {
@@ -124,7 +126,7 @@ export class App {
     if (params.has('demo')) {
       void this.loadDemo(false);
     } else if (this.store.state.project.holes.length > 0 && !this.store.state.project.view) {
-      this.map.fitCourse(this.store.state, false);
+      this.map.fitCourse(this.current, false);
     }
   }
 
@@ -171,7 +173,7 @@ export class App {
             role="tab"
             data-action="tab"
             data-value="${id}"
-            aria-selected="${this.tab === id}"
+            aria-selected="${String(this.tab === id)}"
           >
             ${label}${id === 'holes' && analysis.counts.critical ? html`<span class="badge badge-critical">${analysis.counts.critical}</span>` : null}
           </button>`,
@@ -192,6 +194,12 @@ export class App {
     patch(document.getElementById('map-controls'), renderMapControls(state));
     patch(document.getElementById('mode-banner'), renderModeBanner(state, analysis));
     document.body.dataset.mode = state.ui.mode;
+    if (state.ui.selectedHoleId !== this.lastSelected) {
+      this.lastSelected = state.ui.selectedHoleId;
+      document
+        .querySelector('[data-testid="hole-detail"]')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   // ---------------------------------------------------------------- persistence
@@ -238,7 +246,49 @@ export class App {
       }
     });
     document.addEventListener('keydown', (event) => this.handleKey(event));
+    this.bindSearch();
     window.addEventListener('resize', () => this.map.resize());
+  }
+
+  private bindSearch(): void {
+    const form = document.getElementById('place-search') as HTMLFormElement | null;
+    const list = document.getElementById('place-results');
+    if (!form || !list) return;
+    let places: Place[] = [];
+    const hide = () => {
+      list.hidden = true;
+      list.innerHTML = '';
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = String(new FormData(form).get('q') ?? '');
+      if (query.trim().length < 2) return;
+      list.hidden = false;
+      list.innerHTML = '<li class="place-status">Searching…</li>';
+      try {
+        places = await searchPlaces(query);
+        list.innerHTML = places.length
+          ? places
+              .map(
+                (p, i) => html`<li><button type="button" data-place="${i}">${p.name}</button></li>`,
+              )
+              .join('')
+          : '<li class="place-status">No places found.</li>';
+      } catch {
+        list.innerHTML = '<li class="place-status">Search is unavailable right now.</li>';
+      }
+    });
+    list.addEventListener('click', (event) => {
+      const index = (event.target as HTMLElement).closest<HTMLElement>('[data-place]')?.dataset
+        .place;
+      const place = index === undefined ? undefined : places[Number(index)];
+      if (!place) return;
+      this.map.goTo(place.bbox);
+      hide();
+    });
+    form.addEventListener('focusout', (event) => {
+      if (!form.contains(event.relatedTarget as Node | null)) setTimeout(hide, 150);
+    });
   }
 
   private setMode(mode: Mode): void {
@@ -668,7 +718,7 @@ export class App {
       const project = importProject(parsed);
       this.store.replaceProject(project);
       this.store.updateUi({ selectedHoleId: null, focusedConflictId: null, mode: 'select' });
-      this.map.fitCourse(this.store.state);
+      this.map.fitCourse(this.current);
       void this.refreshElevations();
       toast(`Opened ${project.name}.`, 'success');
     } catch (error) {
@@ -731,7 +781,7 @@ export class App {
       this.store.replaceProject(project);
       this.store.updateUi({ selectedHoleId: null, focusedConflictId: null, mode: 'select' });
       this.tab = 'holes';
-      this.map.fitCourse(this.store.state, confirmFirst);
+      this.map.fitCourse(this.current, confirmFirst);
       void this.refreshElevations();
     } catch {
       toast('The demo course could not be loaded.', 'error');

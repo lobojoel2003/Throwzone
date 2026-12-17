@@ -549,14 +549,6 @@ select option {
     var(--ink-850);
 }
 
-.status-review {
-  --status: var(--warning);
-}
-
-.status-unsafe {
-  --status: var(--critical);
-}
-
 .status-row {
   display: flex;
   align-items: center;
@@ -773,8 +765,17 @@ select option {
 
 .detail-fields {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
+}
+
+.detail-fields input {
+  width: 100%;
+}
+
+.detail-fields .segmented.small button {
+  min-width: 28px;
+  padding: 0 8px;
 }
 
 .stats {
@@ -812,6 +813,11 @@ select option {
   align-items: center;
   gap: 6px;
   margin-bottom: 14px;
+}
+
+.detail-actions .icon-btn {
+  width: 30px;
+  height: 30px;
 }
 
 .conflicts {
@@ -1082,7 +1088,7 @@ select option {
 
 .mode-banner-wrap {
   position: absolute;
-  top: 12px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
@@ -1322,6 +1328,80 @@ select option {
   background: rgb(11 18 32 / 75%);
   color: var(--text);
   border-color: var(--muted);
+}
+
+.map-controls-dynamic {
+  display: flex;
+  gap: 8px;
+}
+
+.place-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 280px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--muted);
+}
+
+.place-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.place-search input:focus {
+  outline: none;
+}
+
+.place-search:focus-within {
+  border-color: var(--accent);
+}
+
+.place-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--ink-850);
+  box-shadow: var(--shadow);
+}
+
+.place-results button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.place-results button:hover {
+  background: var(--ink-750);
+}
+
+.place-status {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1180px) {
+  .place-search {
+    width: 200px;
+  }
 }
 
 /* ------------------------------------------------------------------ toasts & dialogs */
@@ -1583,7 +1663,7 @@ select option {
 
 .report-grid {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 400px 1fr;
   gap: 14px;
   align-items: start;
 }
@@ -1880,8 +1960,8 @@ select option {
 
   .report-page {
     width: auto;
-    min-height: auto;
-    height: 10.05in;
+    min-height: 0;
+    height: auto;
     padding: 0;
     box-shadow: none;
     break-after: page;
@@ -1909,4 +1989,13 @@ select option {
   .sign-page figcaption {
     display: none;
   }
+}
+
+/* Status colours come last so they override each component's default. */
+.status-review {
+  --status: var(--warning);
+}
+
+.status-unsafe {
+  --status: var(--critical);
 }

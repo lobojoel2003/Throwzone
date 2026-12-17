@@ -32,6 +32,8 @@ export interface PlanOptions {
   background?: string;
   /** Unique prefix for ids inside the SVG, so several plans can share a page. */
   idPrefix?: string;
+  /** Multiplier for marker, label and stroke sizes; use more than 1 for large prints. */
+  symbolScale?: number;
 }
 
 const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
@@ -73,6 +75,7 @@ export function renderPlanSvg(
     furniture = true,
     background = '#f7f9f3',
     idPrefix = 'plan',
+    symbolScale: k = 1,
   } = options;
   const projection = createProjection(analysis.origin);
   const holes = holeId ? analysis.holes.filter((h) => h.hole.id === holeId) : analysis.holes;
@@ -135,7 +138,7 @@ export function renderPlanSvg(
 
   // Site features.
   const lineWidth = (category: FeatureCategory) =>
-    category === 'road' ? Math.max(2.5, 7 * scale) : Math.max(1.2, 1.8 * scale);
+    category === 'road' ? Math.max(2.5 * k, 7 * scale) : Math.max(1.2 * k, 1.8 * scale);
   for (const feature of features) {
     const shape = toLocalShape(feature.geometry, projection);
     if (!shape) continue;
@@ -156,7 +159,7 @@ export function renderPlanSvg(
       for (const point of shape.points) {
         const [x, y] = toSvg(point);
         parts.push(
-          `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="3" fill="${color}" stroke="#fff" stroke-width="1"/>`,
+          `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="${fmt(3 * k)}" fill="${color}" stroke="#fff" stroke-width="${fmt(k)}"/>`,
         );
       }
     }
@@ -167,7 +170,7 @@ export function renderPlanSvg(
     for (const other of analysis.holes) {
       if (other.hole.id === holeId) continue;
       parts.push(
-        `<path d="${pathOf(other.envelope.centerline)}" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity="0.6"/>`,
+        `<path d="${pathOf(other.envelope.centerline)}" fill="none" stroke="#475569" stroke-width="${fmt(1.5 * k)}" stroke-dasharray="${fmt(2 * k)} ${fmt(4 * k)}" stroke-opacity="0.6"/>`,
       );
     }
   }
@@ -177,12 +180,12 @@ export function renderPlanSvg(
     const color = STATUS_COLOR[hole.status];
     if (clearance) {
       parts.push(
-        `<path d="${polygonsPath(hole.envelope.clearance)}" fill="none" stroke="${color}" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.8"/>`,
+        `<path d="${polygonsPath(hole.envelope.clearance)}" fill="none" stroke="${color}" stroke-width="${fmt(1.2 * k)}" stroke-dasharray="${fmt(6 * k)} ${fmt(4 * k)}" stroke-opacity="0.8"/>`,
       );
     }
     parts.push(
-      `<path d="${polygonsPath(hole.envelope.spread)}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="1.2" stroke-opacity="0.9"/>`,
-      `<path d="${polygonsPath(hole.envelope.landing)}" fill="${color}" fill-opacity="0.34" stroke="${color}" stroke-width="1"/>`,
+      `<path d="${polygonsPath(hole.envelope.spread)}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="${fmt(1.2 * k)}" stroke-opacity="0.9"/>`,
+      `<path d="${polygonsPath(hole.envelope.landing)}" fill="${color}" fill-opacity="0.34" stroke="${color}" stroke-width="${fmt(k)}"/>`,
     );
   }
 
@@ -193,19 +196,19 @@ export function renderPlanSvg(
     const color = SEVERITY_COLOR[conflict.severity];
     if (shape.kind === 'polygon') {
       parts.push(
-        `<path d="${polygonsPath(shape.polygons)}" fill="${color}" fill-opacity="0.55" stroke="${color}" stroke-width="2"/>`,
+        `<path d="${polygonsPath(shape.polygons)}" fill="${color}" fill-opacity="0.55" stroke="${color}" stroke-width="${fmt(2 * k)}"/>`,
       );
     } else if (shape.kind === 'line') {
       const d = shape.lines.map((l) => pathOf(l)).join('');
       parts.push(
-        `<path d="${d}" fill="none" stroke="${color}" stroke-opacity="0.35" stroke-width="9" stroke-linecap="round"/>`,
-        `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+        `<path d="${d}" fill="none" stroke="${color}" stroke-opacity="0.35" stroke-width="${fmt(9 * k)}" stroke-linecap="round"/>`,
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="${fmt(3.2 * k)}" stroke-linecap="round" stroke-linejoin="round"/>`,
       );
     } else {
       for (const point of shape.points) {
         const [x, y] = toSvg(point);
         parts.push(
-          `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="6" fill="${color}" stroke="#fff" stroke-width="2"/>`,
+          `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="${fmt(6 * k)}" fill="${color}" stroke="#fff" stroke-width="${fmt(2 * k)}"/>`,
         );
       }
     }
@@ -215,26 +218,26 @@ export function renderPlanSvg(
   for (const hole of holes) {
     const line = pathOf(hole.envelope.centerline);
     parts.push(
-      `<path d="${line}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-      `<path d="${line}" fill="none" stroke="#0b1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#${idPrefix}-arrow)" marker-end="url(#${idPrefix}-arrow)"/>`,
+      `<path d="${line}" fill="none" stroke="#ffffff" stroke-width="${fmt(4.5 * k)}" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<path d="${line}" fill="none" stroke="#0b1220" stroke-width="${fmt(2 * k)}" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#${idPrefix}-arrow)" marker-end="url(#${idPrefix}-arrow)"/>`,
     );
   }
   for (const hole of holes) {
     const centerline = hole.envelope.centerline;
     const [bx, by] = toSvg(centerline[centerline.length - 1]!);
     parts.push(
-      `<circle cx="${fmt(bx)}" cy="${fmt(by)}" r="6.5" fill="#ffffff" stroke="#0b1220" stroke-width="2.2"/>`,
-      `<circle cx="${fmt(bx)}" cy="${fmt(by)}" r="2.2" fill="#0b1220"/>`,
+      `<circle cx="${fmt(bx)}" cy="${fmt(by)}" r="${fmt(6.5 * k)}" fill="#ffffff" stroke="#0b1220" stroke-width="${fmt(2.2 * k)}"/>`,
+      `<circle cx="${fmt(bx)}" cy="${fmt(by)}" r="${fmt(2.2 * k)}" fill="#0b1220"/>`,
     );
     const [tx, ty] = toSvg(centerline[0]!);
     if (labels) {
       parts.push(
-        `<rect x="${fmt(tx - 11)}" y="${fmt(ty - 9)}" width="22" height="18" rx="4" fill="#0b1220" stroke="${STATUS_COLOR[hole.status]}" stroke-width="2"/>`,
-        `<text x="${fmt(tx)}" y="${fmt(ty + 4)}" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">${hole.hole.number}</text>`,
+        `<rect x="${fmt(tx - 11 * k)}" y="${fmt(ty - 9 * k)}" width="${fmt(22 * k)}" height="${fmt(18 * k)}" rx="${fmt(4 * k)}" fill="#0b1220" stroke="${STATUS_COLOR[hole.status]}" stroke-width="${fmt(2 * k)}"/>`,
+        `<text x="${fmt(tx)}" y="${fmt(ty + 4 * k)}" font-size="${fmt(11 * k)}" font-weight="700" text-anchor="middle" fill="#ffffff">${hole.hole.number}</text>`,
       );
     } else {
       parts.push(
-        `<rect x="${fmt(tx - 9)}" y="${fmt(ty - 5)}" width="18" height="10" rx="2" fill="#0b1220"/>`,
+        `<rect x="${fmt(tx - 9 * k)}" y="${fmt(ty - 5 * k)}" width="${fmt(18 * k)}" height="${fmt(10 * k)}" rx="${fmt(2 * k)}" fill="#0b1220"/>`,
       );
     }
   }
@@ -243,20 +246,20 @@ export function renderPlanSvg(
   if (furniture) {
     // North arrow: north is +y before rotation.
     const north = rotate([0, 1], rotation);
-    const cx = width - padding - 14;
-    const cy = padding + 18;
+    const cx = width - padding - 14 * k;
+    const cy = padding + 18 * k;
     const angle = (Math.atan2(north[0], north[1]) * 180) / Math.PI;
     parts.push(
-      `<g transform="translate(${fmt(cx)} ${fmt(cy)}) rotate(${fmt(angle)})"><circle r="13" fill="#ffffff" fill-opacity="0.9" stroke="#0b1220" stroke-width="1"/><path d="M0 -10 5 5 0 2 -5 5Z" fill="#0b1220"/><text x="0" y="-17" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0b1220" transform="rotate(${fmt(-angle)} 0 -17)">N</text></g>`,
+      `<g transform="translate(${fmt(cx)} ${fmt(cy)}) scale(${fmt(k)}) rotate(${fmt(angle)})"><circle r="13" fill="#ffffff" fill-opacity="0.9" stroke="#0b1220" stroke-width="1"/><path d="M0 -10 5 5 0 2 -5 5Z" fill="#0b1220"/><text x="0" y="-17" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0b1220" transform="rotate(${fmt(-angle)} 0 -17)">N</text></g>`,
     );
     const bar = niceScaleLength(Math.max(1, (innerWidth * 0.28) / scale), units);
     const barPixels = bar.meters * scale;
-    const x0 = padding + 4;
-    const y0 = height - padding - 6;
+    const x0 = padding + 4 * k;
+    const y0 = height - padding - 6 * k;
     parts.push(
-      `<g font-size="9" fill="#0b1220"><rect x="${fmt(x0 - 4)}" y="${fmt(y0 - 16)}" width="${fmt(barPixels + 8)}" height="22" rx="3" fill="#ffffff" fill-opacity="0.85"/>` +
-        `<path d="M${fmt(x0)} ${fmt(y0 - 4)}v4h${fmt(barPixels)}v-4" fill="none" stroke="#0b1220" stroke-width="1.5"/>` +
-        `<text x="${fmt(x0 + barPixels / 2)}" y="${fmt(y0 - 6)}" text-anchor="middle">${escapeHtml(bar.label)}</text></g>`,
+      `<g font-size="${fmt(9 * k)}" fill="#0b1220"><rect x="${fmt(x0 - 4 * k)}" y="${fmt(y0 - 16 * k)}" width="${fmt(barPixels + 8 * k)}" height="${fmt(22 * k)}" rx="${fmt(3 * k)}" fill="#ffffff" fill-opacity="0.85"/>` +
+        `<path d="M${fmt(x0)} ${fmt(y0 - 4 * k)}v${fmt(4 * k)}h${fmt(barPixels)}v${fmt(-4 * k)}" fill="none" stroke="#0b1220" stroke-width="${fmt(1.5 * k)}"/>` +
+        `<text x="${fmt(x0 + barPixels / 2)}" y="${fmt(y0 - 6 * k)}" text-anchor="middle">${escapeHtml(bar.label)}</text></g>`,
     );
   }
   parts.push('</svg>');

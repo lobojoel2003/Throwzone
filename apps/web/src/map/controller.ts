@@ -11,6 +11,7 @@ import {
 } from '@throwzone/geometry';
 import {
   AttributionControl,
+  GeolocateControl,
   LngLatBounds,
   Map as MapLibreMap,
   Marker,
@@ -26,7 +27,6 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {
   addHazard,
   addHole,
-  holePath,
   insertWaypoint,
   makeId,
   moveWaypoint,
@@ -110,8 +110,8 @@ export class MapController {
     this.map = new MapLibreMap({
       container,
       style: createStyle(ui.basemap),
-      center: view?.center ?? [-96.3366, 30.6266],
-      zoom: view?.zoom ?? 15.5,
+      center: view?.center ?? [-96, 39],
+      zoom: view?.zoom ?? 3.4,
       bearing: view?.bearing ?? 0,
       pitch: view?.pitch ?? 0,
       maxZoom: 21,
@@ -119,6 +119,13 @@ export class MapController {
       canvasContextAttributes: { preserveDrawingBuffer: true },
     });
     this.map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right');
+    this.map.addControl(
+      new GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        fitBoundsOptions: { maxZoom: 17 },
+      }),
+      'top-right',
+    );
     this.scale = new ScaleControl({ unit: ui.units, maxWidth: 120 });
     this.map.addControl(this.scale, 'bottom-right');
     this.map.addControl(
@@ -136,6 +143,10 @@ export class MapController {
 
     this.map.on('load', () => {
       installOverlay(this.map);
+      // Start with the attribution collapsed to its (i) button; it stays one click away.
+      container
+        .querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show')
+        ?.classList.remove('maplibregl-compact-show');
       this.ready = true;
       container.dataset.ready = 'true';
       if (this.lastState) this.render(this.lastState, this.lastAnalysis);
@@ -636,9 +647,21 @@ export class MapController {
     });
   }
 
-  fitCourse(state: AppState, animate = true): void {
-    const positions = state.project.holes.flatMap(holePath);
-    if (positions.length > 0) this.fitPositions(positions, { animate });
+  /** Frame every hole's whole envelope, not just its tee and basket. */
+  fitCourse(analysis: CourseAnalysis, animate = true): void {
+    const positions = analysis.holes.flatMap((h) => geometryPositions(h.geometry.envelope));
+    if (positions.length > 0) this.fitPositions(positions, { animate, maxZoom: 18.5 });
+  }
+
+  /** Move the camera to a place found by search. */
+  goTo(bbox: [number, number, number, number]): void {
+    this.map.fitBounds(
+      [
+        [bbox[0], bbox[1]],
+        [bbox[2], bbox[3]],
+      ],
+      { padding: 40, maxZoom: 17, duration: 1200 },
+    );
   }
 
   flyToHole(holeId: string, analysis: CourseAnalysis | null): void {
@@ -647,17 +670,14 @@ export class MapController {
     this.fitPositions(geometryPositions(hole.geometry.envelope), { maxZoom: 19 });
   }
 
+  /** Frame a conflict together with the fairway of the hole it belongs to. */
   flyToConflict(conflict: Conflict): void {
-    const positions = geometryPositions(conflict.geometry);
-    if (positions.length === 1) {
-      this.map.easeTo({
-        center: positions[0]!,
-        zoom: Math.max(this.map.getZoom(), 18),
-        duration: 800,
-      });
-    } else {
-      this.fitPositions(positions, { maxZoom: 19 });
-    }
+    const hole = this.lastAnalysis?.holes.find((h) => h.hole.id === conflict.holeIds[0]);
+    const positions = [
+      ...geometryPositions(conflict.geometry),
+      ...(hole ? geometryPositions(hole.geometry.centerline) : []),
+    ];
+    this.fitPositions(positions, { maxZoom: 18.5 });
   }
 
   /** The visible area as `[west, south, east, north]`. */

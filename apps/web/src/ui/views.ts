@@ -116,7 +116,7 @@ export function renderTopbar(state: AppState, canUndo: boolean, canRedo: boolean
         type="button"
         data-action="units"
         data-value="imperial"
-        aria-pressed="${ui.units === 'imperial'}"
+        aria-pressed="${String(ui.units === 'imperial')}"
       >
         ft
       </button>
@@ -124,7 +124,7 @@ export function renderTopbar(state: AppState, canUndo: boolean, canRedo: boolean
         type="button"
         data-action="units"
         data-value="metric"
-        aria-pressed="${ui.units === 'metric'}"
+        aria-pressed="${String(ui.units === 'metric')}"
       >
         m
       </button>
@@ -239,7 +239,7 @@ function tools(state: AppState): SafeHtml {
       class="tool ${mode === value ? 'is-active' : ''}"
       data-action="mode"
       data-value="${value}"
-      aria-pressed="${mode === value}"
+      aria-pressed="${String(mode === value)}"
       ${disabled ? 'disabled' : ''}
       title="${title}"
     >
@@ -386,7 +386,7 @@ function holeDetail(hole: HoleAnalysis, analysis: CourseAnalysis, state: AppStat
                 data-action="par"
                 data-id="${hole.hole.id}"
                 data-value="${p}"
-                aria-pressed="${par === p}"
+                aria-pressed="${String(par === p)}"
               >
                 ${p}
               </button>`,
@@ -422,7 +422,7 @@ function holeDetail(hole: HoleAnalysis, analysis: CourseAnalysis, state: AppStat
     </dl>
     <div class="detail-actions">
       <button type="button" class="btn btn-small" data-action="mode" data-value="add-waypoint">
-        ${raw(ICONS.dogleg)}Add dogleg
+        ${raw(ICONS.dogleg)}Dogleg
       </button>
       ${
         hole.hole.waypoints?.length
@@ -785,7 +785,7 @@ export function renderMapControls(state: AppState): SafeHtml {
       type="button"
       data-action="basemap"
       data-value="${value}"
-      aria-pressed="${state.ui.basemap === value}"
+      aria-pressed="${String(state.ui.basemap === value)}"
     >
       ${label}
     </button>`;
@@ -796,7 +796,7 @@ export function renderMapControls(state: AppState): SafeHtml {
       type="button"
       class="chip-toggle floating"
       data-action="terrain3d"
-      aria-pressed="${state.ui.layers.terrain3d}"
+      aria-pressed="${String(state.ui.layers.terrain3d)}"
       title="Show terrain in 3D"
     >
       ${raw(ICONS.mountain)}3D
