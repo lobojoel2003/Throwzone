@@ -102,7 +102,7 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           if npm view "@throwzone/geometry@${VERSION}" version > /dev/null 2>&1; then
-            echo "@throwzone/geometry@${VERSION} is already on npm; nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=npm::@throwzone/geometry@${VERSION} is already on npm; nothing to publish."
             exit 0
           fi
           if [ -n "$NODE_AUTH_TOKEN" ]; then
@@ -110,7 +110,7 @@ jobs:
           elif [ "$TRUSTED_PUBLISHING" = "true" ]; then
             AUTH="trusted publishing"
           else
-            echo "No NPM_TOKEN secret and NPM_TRUSTED_PUBLISHING is not true; skipped npm publish. See CONTRIBUTING.md." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=npm publish skipped::This run cannot see an NPM_TOKEN repository secret, and the NPM_TRUSTED_PUBLISHING variable is not true. Add the token under Settings → Secrets and variables → Actions → Secrets → Repository secrets. See CONTRIBUTING.md."
             exit 0
           fi
           # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships npm 10.
