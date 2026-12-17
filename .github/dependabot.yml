@@ -11,6 +11,13 @@ updates:
         patterns: ['vitest', '@vitest/*', '@playwright/test', 'jsdom']
       build:
         patterns: ['vite']
+    ignore:
+      # Node types follow the oldest supported runtime (Node 22).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
