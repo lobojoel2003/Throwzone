@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a check, a data source or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the course-design or review situation where you needed it.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Throwzone to do?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Guidance or sources
+      description: Design guidelines, standards or studies that support the change, if any.

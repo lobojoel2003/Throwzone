@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      tooling:
+        patterns: ['eslint*', '@eslint/*', 'typescript*', 'prettier', 'globals', '@types/*']
+      testing:
+        patterns: ['vitest', '@vitest/*', '@playwright/test', 'jsdom']
+      build:
+        patterns: ['vite']
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

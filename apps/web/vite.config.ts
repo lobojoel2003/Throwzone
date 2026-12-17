@@ -48,7 +48,8 @@ function buildInfoFile(): Plugin {
 }
 
 export default defineConfig({
-  base: process.env.BASE_PATH ?? '/',
+  // Relative asset URLs: the same build works at a domain root, on GitHub Pages and from the release zip.
+  base: process.env.BASE_PATH ?? './',
   define: {
     __BUILD_INFO__: JSON.stringify(buildInfo),
   },
