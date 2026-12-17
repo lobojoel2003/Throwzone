@@ -120,7 +120,16 @@ const port = 4180;
 const server = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort'], {
   cwd: new URL('../apps/web/', import.meta.url),
   stdio: 'ignore',
+  // Own process group, so stopping it also stops the vite process npx starts.
+  detached: true,
 });
+const stopServer = () => {
+  try {
+    process.kill(-server.pid, 'SIGTERM');
+  } catch {
+    server.kill();
+  }
+};
 try {
   for (let i = 0; i < 50; i++) {
     try {
@@ -183,5 +192,5 @@ try {
   await shot('tee-signs.png', page.locator('.doc-pages'));
   await browser.close();
 } finally {
-  server.kill();
+  stopServer();
 }
