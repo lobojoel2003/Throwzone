@@ -3,22 +3,28 @@ name: Release
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release, for example v1.0.0
+        required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 env:
+  TAG: ${{ inputs.tag || github.ref_name }}
   BUILD_NUMBER: ${{ github.run_number }}
   RELEASE_CHANNEL: release
   FORCE_COLOR: '1'
 
 jobs:
   release:
-    name: Build and publish ${{ github.ref_name }}
+    name: Build and publish ${{ inputs.tag || github.ref_name }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -26,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
@@ -35,7 +42,7 @@ jobs:
       - run: npm ci
 
       - name: Check the tag matches the version
-        run: node scripts/check-version.mjs "$GITHUB_REF_NAME"
+        run: node scripts/check-version.mjs "$TAG"
 
       - name: Verify
         run: |
@@ -55,13 +62,13 @@ jobs:
       - name: Package release assets
         id: package
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           mkdir -p release
           (cd apps/web/dist && zip -qr "../../../release/throwzone-web-${VERSION}.zip" .)
           npm pack -w @throwzone/geometry --pack-destination release
           (cd release && sha256sum throwzone-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          node scripts/release-notes.mjs "$VERSION" "$BUILD_NUMBER" "$GITHUB_SHA" > release/NOTES.md
+          node scripts/release-notes.mjs "$VERSION" "$BUILD_NUMBER" "$(git rev-parse HEAD)" > release/NOTES.md
 
       - name: Publish GitHub release
         env:
@@ -70,11 +77,11 @@ jobs:
           VERSION="${{ steps.package.outputs.version }}"
           PRERELEASE=""
           if [[ "$VERSION" == *-* ]]; then PRERELEASE="--prerelease"; fi
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" release/throwzone-* release/SHA256SUMS.txt --clobber
-            gh release edit "$GITHUB_REF_NAME" --notes-file release/NOTES.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/throwzone-* release/SHA256SUMS.txt --clobber
+            gh release edit "$TAG" --notes-file release/NOTES.md --title "Throwzone v${VERSION}"
           else
-            gh release create "$GITHUB_REF_NAME" release/throwzone-* release/SHA256SUMS.txt \
+            gh release create "$TAG" release/throwzone-* release/SHA256SUMS.txt \
               --title "Throwzone v${VERSION}" --notes-file release/NOTES.md --verify-tag $PRERELEASE
           fi
 
@@ -86,6 +93,6 @@ jobs:
             echo "NPM_TOKEN is not set; skipping npm publish." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          TAG=latest
-          if [[ "$GITHUB_REF_NAME" == *-* ]]; then TAG=next; fi
-          npm publish -w @throwzone/geometry --provenance --access public --tag "$TAG"
+          DIST_TAG=latest
+          if [[ "$TAG" == *-* ]]; then DIST_TAG=next; fi
+          npm publish -w @throwzone/geometry --provenance --access public --tag "$DIST_TAG"

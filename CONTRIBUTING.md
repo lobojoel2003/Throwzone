@@ -66,5 +66,8 @@ Then:
    commit. If an `NPM_TOKEN` secret is set, it also publishes `@throwzone/geometry` to npm with
    provenance.
 
+To publish, or republish, a tag that already exists, run the **Release** workflow from the
+Actions tab and enter the tag name. It uploads the assets again and refreshes the notes.
+
 Pre-release tags such as `v1.1.0-beta.1` become GitHub pre-releases and use the npm `next`
 dist-tag.
