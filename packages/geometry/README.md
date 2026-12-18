@@ -18,13 +18,18 @@ MIT licence so any tool can use it.
 
 ## Install
 
-From a GitHub release:
+```bash
+npm install @throwzone/geometry
+```
+
+The package is ESM-only and ships TypeScript types. Each version is published from GitHub
+Actions with [npm provenance](https://docs.npmjs.com/generating-provenance-statements). Every
+[GitHub release](https://github.com/lobojoel2003/Throwzone/releases) also attaches the same
+package as a tarball:
 
 ```bash
 npm install https://github.com/lobojoel2003/Throwzone/releases/download/v1.0.0/throwzone-geometry-1.0.0.tgz
 ```
-
-The package is ESM-only and ships TypeScript types.
 
 ## Example
 

@@ -9,6 +9,7 @@ number and commit, shown as `1.0.0+build.42` in the app, the safety report and `
 
 ### Changed
 
+- `@throwzone/geometry` 1.0.0 is on npm: `npm install @throwzone/geometry`.
 - The release workflow publishes `@throwzone/geometry` to npm with an access token or with npm
   trusted publishing. It skips versions that are already on npm, and a manual run can publish
   to npm only or to GitHub only.

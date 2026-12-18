@@ -8,6 +8,7 @@
   <a href="https://github.com/lobojoel2003/Throwzone/releases/latest"><img src="https://img.shields.io/github/v/release/lobojoel2003/Throwzone?sort=semver&label=release" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/web%20app-AGPL--3.0-blue" alt="Web app licence: AGPL-3.0" /></a>
   <a href="packages/geometry/LICENSE"><img src="https://img.shields.io/badge/geometry%20library-MIT-green" alt="Geometry library licence: MIT" /></a>
+  <a href="https://www.npmjs.com/package/@throwzone/geometry"><img src="https://img.shields.io/npm/v/@throwzone/geometry?label=%40throwzone%2Fgeometry" alt="@throwzone/geometry on npm" /></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522-339933" alt="Node 22 or newer" />
 </p>
 
@@ -176,10 +177,12 @@ policies. A busy deployment should point these at its own or a commercial provid
 ## Use the geometry library
 
 The checks live in [`@throwzone/geometry`](packages/geometry/README.md), an MIT-licensed
-TypeScript library with one small dependency. It works in browsers, Node.js and workers.
+TypeScript library with one small dependency. It works in browsers, Node.js and workers. It
+is published to npm with provenance, so you can check that each version was built from this
+repository by GitHub Actions.
 
 ```bash
-npm install https://github.com/lobojoel2003/Throwzone/releases/download/v1.0.0/throwzone-geometry-1.0.0.tgz
+npm install @throwzone/geometry
 ```
 
 ```ts
