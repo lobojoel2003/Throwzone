@@ -84,9 +84,10 @@ One-time setup:
 
 1. On [npmjs.com](https://www.npmjs.com/), create a free organisation named `throwzone`, for
    public packages only.
-2. Create a **granular access token** with read and write access to the `@throwzone` scope.
-   If your account requires two-factor authentication to publish, allow the token to bypass
-   it, because CI cannot answer a 2FA prompt. Keep the expiry short; you only need it once.
+2. Create a **granular access token** with read and write access to the `@throwzone` scope,
+   and tick **Bypass two-factor authentication**. CI cannot answer a 2FA prompt, so without
+   it the publish fails with `E403 … bypass 2fa enabled is required`. npm is phasing these
+   tokens out, so give it a short expiry and use it only for the first publish.
 3. In this repository, go to **Settings → Secrets and variables → Actions**. Add a
    **repository secret** named `NPM_TOKEN` holding the token.
 4. Run the **Release** workflow with the latest tag and **npm-only**. The run summary says
